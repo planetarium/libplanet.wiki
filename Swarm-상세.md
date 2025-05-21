@@ -34,7 +34,7 @@
 
 `ITransport` 객체가 다른 노드들로부터 메세지를 받을 수 있는 상태가 되도록 합니다. 이 때 `ITransport` 가 받아온 메세지들은 [`Swarm.MessageHandlers`](https://github.com/planetarium/libplanet/blob/main/src/Libplanet.Net/Swarm.MessageHandlers.cs#L18) 함수를 통해 처리합니다.
 
-메세지 처리의 상세 방법에 대해서는 [`NetMQTransport`](링크) 문서에서 기술합니다.
+메세지 처리의 상세 방법에 대해서는 [`NetMQTransport`](NetMQTransport-상세) 문서에서 기술합니다.
 
 
 ### `BroadcastBlockAsync`
@@ -89,7 +89,7 @@
 
 PoS 합의를 관리하는 [`ConsensusReactor`](https://github.com/planetarium/libplanet/blob/main/src/Libplanet.Net/Consensus/ConsensusReactor.cs) 객체를 실행합니다. 만약 `Swarm` 객체를 생성할 때 `consensusTransport` 인자를 비워두었다면 실행되지 않습니다. 설정한 인자에 따라서 주기적으로 합의를 진행하여 블록을 생성합니다.
 
-합의에 관련된 자세한 내용은 [`ConsensusReactor`](링크) 문서에서 기술합니다.
+합의에 관련된 자세한 내용은 [`ConsensusReactor`](ConsensusReactor-상세) 문서에서 기술합니다.
 
 
 ### `MaintainStaticPeersAsync`
