@@ -13,7 +13,9 @@
 
 ## 시작
 
-[`Swarm.StartAsync()`]((https://github.com/planetarium/libplanet/blob/main/src/Libplanet.Net/Swarm.cs#L344-L364)) 가 호출 되면 다음의 태스크들이 실행됩니다. 각 항목을 클릭시 각 태스크의 설명으로 이동합니다.
+[`Swarm.StartAsync()`]((https://github.com/planetarium/libplanet/blob/main/src/Libplanet.Net/Swarm.cs#L344-L364)) 가 호출 되면 다음의 태스크들이 실행됩니다. `Swarm` 이 라우팅 테이블을 관리하고 블록과 트랜잭션을 동기화하며 합의를 진행하는 처리는 모두 아래 함수들에서 이루어지고 있습니다.
+
+각 항목을 클릭시 각 태스크의 설명으로 이동합니다.
 
 - [`Transport.StartAsync`](#transportstartasync)
 - [`BroadcastBlockAsync`](#broadcastblockasync)
