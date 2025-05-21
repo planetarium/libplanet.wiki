@@ -3,5 +3,7 @@
 ### [Libplanet 실행 방법](Libplanet-실행-방법)
 ### 상세
 - [Swarm](Swarm-상세)
+- [NetMQTransport](NetMQTransport-상세)
 - [Blockchain](BlockChain-상세)
+- [Store](Store-상세)
 - [ConsensusReactor](ConsensusReactor-상세)
