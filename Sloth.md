@@ -32,7 +32,7 @@
 - 곧, 종전에 `Block_{i}`가 가지고 있는 `StateRootHash`값이 `S_{i+1}`이었다면, `Sloth` 이후에는 `S_{i}`로 변하게 됩니다.
 - 결국, `State`가 블록에 기록되는 시점이 한 블록씩 뒤로 밀리게 되는 효과를 가지게 되며, 이를 위해 `Sloth` 변경점이 적용된 블록에서는 이전 블록의 `StateRootHash`가 반복되어있습니다.
 
-### `Sloth`의 목적
+## `Sloth`의 목적
 
 - 위와 같은 변경점을 통하여 `ActionEvaluation`의 시점을 `BlockChain.Append()`로 통일할 수 있습니다.
 - 기존의 경우, `BlockChain.ProposeBlock()`을 수행할 때, `Block`에 `StateRootHash`를 채워넣기 위하여 반드시 `ActionEvaluation`을 수행하여야 했습니다.
