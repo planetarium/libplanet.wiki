@@ -1,6 +1,6 @@
 이 문서에서는 Libplanet을 실제로 사용하는 [NineChronicles.Headless](https://github.com/planetarium/NineChronicles.Headless) 프로젝트와 [Lib9c](https://github.com/planetarium/lib9c) 프로젝트의 일부 코드 예시를 들어 Libplanet을 사용해 블록체인 노드를 구성하는 방법을 다룹니다.
 
-립플래닛을 실행하여 블록을 생성하기 위해서는 크게 다음의 두 클래스를 생성해야 합니다.
+Libplanet을 실행하여 블록을 생성하기 위해서는 크게 다음의 두 클래스를 생성해야 합니다.
 - `BlockChain`: 블록을 생성하고, 상태를 관리하는 클래스
 - `Swarm`: 생성한 블록을 다른 노드에 배포하고, 트랜잭션을 받아오는 클래스
 
