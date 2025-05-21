@@ -74,7 +74,7 @@ Libplanet을 실행하여 블록을 생성하기 위해서는 크게 다음의 �
 
 ## `Swarm` 클래스
 
-### 생성 및 시작
+### 생성
 
 [LibplanetNodeService.cs#L251-L257](https://github.com/planetarium/NineChronicles.Headless/blob/development/Libplanet.Headless/Hosting/LibplanetNodeService.cs#L251-L257)
 ```csharp
@@ -96,7 +96,24 @@ Libplanet을 실행하여 블록을 생성하기 위해서는 크게 다음의 �
 - `consensusOption`: 블록 합의를 위한 여러 옵션들을 담고 있습니다. 자세한 내용은 [`ConsensusReactorOption`](https://github.com/planetarium/libplanet/blob/5.5-maintenance/src/Libplanet.Net/Consensus/ConsensusReactorOption.cs) 파일을 참고해주세요.
 
 
-이렇게 생성된 `Swarm` 객체를 다음처럼 실행해줍니다.
+### 프리로딩
+
+새롭게 시작한 노드는 다른 노드들과 블록 팁이 크게 차이날 수 있습니다. 프리로딩 없이 실행해도 이론상 다른 노드들과 높이가 동기화되지만, 각 블록을 실행하며 렌더링하기 때문에 이 시간이 오래걸립니다. 따라서 블록의 정합성 정도만 체크하면서 빠르게 블록을 따라잡기 위한 프리로딩을 다음처럼 실행하여 팁 동기화 시간을 크게 단축할 수 있습니다.
+
+[LibplanetNodeService.cs#L398-L401](https://github.com/planetarium/NineChronicles.Headless/blob/development/Libplanet.Headless/Hosting/LibplanetNodeService.cs#L398-L401)
+```csharp
+                        await Swarm.PreloadAsync(
+                            PreloadProgress,
+                            cancellationToken: cancellationToken
+                        );
+```
+
+`PreloadProgress` 를 통해 프리로딩 진행 상황을 외부에서 파악할 수 있습니다.
+
+
+### 시작
+
+이렇게 생성된 `Swarm` 객체를 다음처럼 실행할 수 있습니다.
 
 [LibplanetNodeService.cs#L459-L461](https://github.com/planetarium/NineChronicles.Headless/blob/development/Libplanet.Headless/Hosting/LibplanetNodeService.cs#L459-L461)
 ```csharp
