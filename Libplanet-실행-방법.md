@@ -35,7 +35,7 @@ Libplanet을 실행하여 블록을 생성하기 위해서는 크게 다음의 �
 
 이렇게 생성된 블록체인 객체를 이용해서 다음과 같이 **합의 과정 없이** 블록을 반복해서 생성할 수 있습니다.
 
-(Lib9c.Proposer)[https://github.com/planetarium/lib9c/blob/2a8f0d55c6be3cc31775197f4484a7d0b20a0888/Lib9c.Proposer/Proposer.cs]
+[Lib9c.Proposer](https://github.com/planetarium/lib9c/blob/2a8f0d55c6be3cc31775197f4484a7d0b20a0888/Lib9c.Proposer/Proposer.cs)
 ```csharp
                 var lastCommit = _chain.GetBlockCommit(_chain.Tip.Hash);
                 block = _chain.ProposeBlock(
@@ -76,7 +76,7 @@ Libplanet을 실행하여 블록을 생성하기 위해서는 크게 다음의 �
 
 ### 생성 및 시작
 
-(LibplanetNodeService.cs#L251-L257)[https://github.com/planetarium/NineChronicles.Headless/blob/development/Libplanet.Headless/Hosting/LibplanetNodeService.cs#L251-L257]
+[LibplanetNodeService.cs#L251-L257](https://github.com/planetarium/NineChronicles.Headless/blob/development/Libplanet.Headless/Hosting/LibplanetNodeService.cs#L251-L257)
 ```csharp
             Swarm = new Swarm(
                 BlockChain,
@@ -113,7 +113,7 @@ Libplanet을 실행하여 블록을 생성하기 위해서는 크게 다음의 �
 `Swarm` 객체를 생성한 후 트랜잭션을 생성하고 노드간 동기화를 한 다음 블록에 포함시키는 법에 대해 설명합니다.
 
 
-(BlockChainRepository.cs#L83)[https://github.com/planetarium/NineChronicles.Headless/blob/70a94159f2cc7b7b2e19b1b8956e0d475dd09b36/NineChronicles.Headless/Repositories/BlockChain/BlockChainRepository.cs#L83]
+[BlockChainRepository.cs#L83](https://github.com/planetarium/NineChronicles.Headless/blob/70a94159f2cc7b7b2e19b1b8956e0d475dd09b36/NineChronicles.Headless/Repositories/BlockChain/BlockChainRepository.cs#L83)
 ```csharp
         return _blockChain.StageTransaction(tx);
 ```
