@@ -98,7 +98,7 @@ Libplanet을 실행하여 블록을 생성하기 위해서는 크게 다음의 �
 
 이렇게 생성된 `Swarm` 객체를 다음처럼 실행해줍니다.
 
-(LibplanetNodeService.cs#L459-L461)[https://github.com/planetarium/NineChronicles.Headless/blob/development/Libplanet.Headless/Hosting/LibplanetNodeService.cs#L459-L461]
+[LibplanetNodeService.cs#L459-L461](https://github.com/planetarium/NineChronicles.Headless/blob/development/Libplanet.Headless/Hosting/LibplanetNodeService.cs#L459-L461)
 ```csharp
                     await await Task.WhenAny(
                         Swarm.StartAsync(cancellationToken),
