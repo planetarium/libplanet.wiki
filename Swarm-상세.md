@@ -87,7 +87,9 @@
 
 ### `_consensusReactor.StartAsync`
 
-PoS 합의를 관리하는 [`ConsensusReactor`](https://github.com/planetarium/libplanet/blob/main/src/Libplanet.Net/Consensus/ConsensusReactor.cs) 객체를 실행합니다. 합의에 관련된 내용은 [`ConsensusReactor`](링크) 문서에서 기술합니다.
+PoS 합의를 관리하는 [`ConsensusReactor`](https://github.com/planetarium/libplanet/blob/main/src/Libplanet.Net/Consensus/ConsensusReactor.cs) 객체를 실행합니다. 만약 `Swarm` 객체를 실행할 때 `consensusTransport` 인자를 비워두었다면 실행되지 않습니다. 설정한 인자에 따라서 주기적으로 합의를 진행하여 블록을 생성합니다.
+
+합의에 관련된 자세한 내용은 [`ConsensusReactor`](링크) 문서에서 기술합니다.
 
 
 ### `MaintainStaticPeersAsync`
