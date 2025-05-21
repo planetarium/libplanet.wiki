@@ -1,0 +1,1 @@
+이 문서에서는 Libplanet에서 제공하는 `ITransport` 인터페이스의 구현체인 `NetMQTransport`에 대해 자세히 설명합니다.
