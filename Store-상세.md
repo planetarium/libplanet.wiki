@@ -1,0 +1,1 @@
+이 문서에서는 Libplanet에서 제공하는 `IStore`와 `IStateStore` 인터페이스의 구현체에 대해서 설명합니다.
