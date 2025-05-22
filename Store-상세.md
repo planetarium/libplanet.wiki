@@ -24,7 +24,9 @@
 
 ### RocksDBStore
 
-Libplanet은 `IStore` 의 구현체를 몇 가지 제공하지만, 그 중 권장하는 것은 `RocksDBStore` 입니다.
+Libplanet은 `IStore` 의 구현체를 몇 가지 제공하지만, 그 중 권장하는 것은 `RocksDBStore` 입니다. RocksDB는 고성능의 NoSQL Key-Value 스토리지이고, libplanet에서는 최적화를 위해 자주 사용하는 값들에 대한 캐싱을 진행 사용하고 있습니다.
+
+상세 구현은 해당 [소스 코드](https://github.com/planetarium/libplanet/blob/5.5-maintenance/src/Libplanet.RocksDBStore/RocksDBStore.cs)를 참고해주세요.
 
 
 ## IStateStore
