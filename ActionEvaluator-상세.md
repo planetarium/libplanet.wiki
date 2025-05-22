@@ -94,12 +94,12 @@
 액션은 다음의 순서로 실행됩니다.
 
 ```
-1. `PolicyActionRegistry.BeginBlockActions`
-2-1. `PolicyActionRegistry.BeginTxActions`
+1. PolicyActionRegistry.BeginBlockActions
+2-1. PolicyActionRegistry.BeginTxActions
 2-2. 트랜잭션 내부의 액션들
-2-3. `PolciyActionRegistry.EndTxActions`
+2-3. PolciyActionRegistry.EndTxActions
 ...
-n. `PolicyActionRegistry.EndBlockActions`
+n. PolicyActionRegistry.EndBlockActions
 ```
 
 `PolicyActionRegistry`에 여러 정책적인 액션들을 담을 수 있습니다. 이 액션들은 트랜잭션 형태로 배포되지 않으며 각각 블록, 트랜잭션의 서명자가 서명을 대신합니다.
