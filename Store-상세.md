@@ -20,6 +20,8 @@
 - `IterateBlockHashes`: 체인에 포함 여부와 관계없이 모든 블록들의 해시를 반환합니다.
 - `GetBlock`: 블록해시에 대응하는 블록을 스토어에서 찾아 반환합니다.
 - `GetBlockIndex`: 블록해시에 대응하는 블록 인덱스를 스토어에서 찾아 반환합니다.
+- `GetBlockDigest`: 블록해시에 대응하는 [블록 다이제스트](https://github.com/planetarium/libplanet/blob/5.5-maintenance/src/Libplanet.Store/BlockDigest.cs)를 스토어에서 찾아 반환합니다. 블록 다이제스트는 블록에서 트랜잭션의 내용물을 제거한, 스토리지 저장을 위한 자료 구조입니다.
+- `PutBlock`: 블록을 스토어에 저장합니다. 내부적으로 블록의 트랜잭션들 역시 스토어에 저장합니다.
 
 
 ### RocksDBStore
