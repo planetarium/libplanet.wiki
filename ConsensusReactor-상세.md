@@ -3,6 +3,9 @@
 [`ConsensusReactor`](https://github.com/planetarium/libplanet/blob/5.5-maintenance/src/Libplanet.Net/Consensus/ConsensusReactor.cs) 객체는 `Swarm` 내부에서 처리되지만 `Swarm` 과 별도의 `ITransport` 를 가지고 다른 노드와 통신하는 객체로, `Swarm`이 처리하는 수많은 기능들 중에서, PBFT로 `Validator`들이 합의하기 위해 필요한 기능들만이 모여있는 객체입니다.
 - `Validator`가 아닌 일반 노드(블록 및 트랜잭션의 싱크 및 전파 수행)의 경우, `Swarm`만 켜져있다면, `ConsensusReactor`은 꺼져있어도 정상적으로 작동합니다.
 - `Validator`로서 합의에 참여하려면, 반드시 `ConsensusReactor`가 켜져있어야 합니다.
+- `Swarm`과는 별도의 `PrivateKey`를 사용합니다. 두 키는 동일하여도 되며, 달라도 됩니다.
+  - `Swarm`의 `PrivateKey`는 일반 블록체인 노드로서의 키 입니다. 블록 및 트랜잭션을 동기화하는 과정에서 다양한 메시지들이 발생하는데 이 메시지들을 서명하는데에 사용되며, 이 키값으로 유도되는 어드레스는 블록과 트랜잭션의 전파자로서의 아이덴티티가 됩니다.
+  - `ConsensusReactor`의 `PrivateKey`는 밸리데이터로서의 키 입니다. 합의 과정에서 블록 제안, 투표 등의 메시지들이 발생하는데 이 메시지들을 서명하는데에 사용되며, 이 키값으로 유도되는 어드레스는 밸리데이터로서의 아이덴티티가 됩니다. (블록 보상은 이 쪽의 어드레스로 전달되어야 하기 떄문에 중요합니다)
 
 ## `Gossip`
 - `Gossip`은 `ConsensusReactor`들 간에 통신하는 방식이자, 이를 구현한 객체입니다.
