@@ -4,3 +4,15 @@
 - `Validator`가 아닌 일반 노드(블록 및 트랜잭션의 싱크 및 전파 수행)의 경우, `Swarm`만 켜져있다면, `ConsensusReactor`은 꺼져있어도 정상적으로 작동합니다.
 - `Validator`로서 합의에 참여하려면, 반드시 `ConsensusReactor`가 켜져있어야 합니다.
 
+## `Gossip`
+- `Gossip`은 `ConsensusReactor`들 간에 통신하는 방식이자, 이를 구현한 객체입니다.
+- `Gossip`은 `Swarm`과는 별도의 `ITransport`를 가지고, 별도의 채널로 통신합니다.
+- `Gossip protocol`에 대한 정보는 [위키피디아 링크](https://en.wikipedia.org/wiki/Gossip_protocol)를 통해 확인할 수 있습니다.
+- `Gossip`은 '소문' 혹은 '전염(epidemic)' 프로토콜이라는 이름답게, 각 노드가 스스로 가지고 있는 정보를 적극적으로 공유하여, 정보가 없는 노드에게 전달함으로서 모든 노드가 모든 정보를 확보할 수 있도록 하는 것을 목적으로 하는 프로토콜입니다.
+  - 정보를 어느 한 노드만 확보하더라도, 그 노드가 고립되어있지 않다면 중개노드를 통하여 간접적으로라도 연결되어있는 모든 노드들에게 종국에는 그 정보가 전달됩니다.
+  - 이 가정을 통하여, byzantine 노드가 일부 노드에게만 메시지를 전파하여 공격할 수 있는 가능성을 제거합니다. (byzantine 노드가 단 하나의 honest 노드에게만 정보를 전달한다면, 이 정보는 모든 honest 노드들에게 전달된다는 가정이 가능해지며, 이는 byzantine 노드가 +1/3의 파워를 확보하지 못하였을 경우 예상되는 대부분의 공격벡터를 차단할 수 있는 중요한 가정입니다)
+- `Gossip`의 작동방식
+  - `Gossip`은 `heartBeatInterval`마다 자신이 가지고 있는 메시지들의 id들을 `HaveMessage`에 담아서 브로드캐스트합니다.
+  - `Gossip`은 `heartBeatInterval`마다 `haveDict`를 기준으로 메시지 id들을 `WantMessage`에 담아서 브로드캐스트합니다.
+  - `Gossip`은 `HaveMessage`를 받으면 해당 메시지를 자신이 가지고 있지 않을 경우, `haveDict`에 어떤 peer가 어떤 id의 메시지를 가지고 있는지 기록합니다.
+  - `Gossip`은 `WantMessage`를 받으면 id들에 대응하는 메시지들을 답장으로 직접 전달합니다.
