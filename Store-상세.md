@@ -62,7 +62,55 @@ Libplanet은 `IStore` 의 구현체를 몇 가지 제공하지만, 그 중 권�
 - `GetStateRoot`: 인자로 전달한 `StateRootHash` 에 대응하는 트라이를 반환합니다.
 - `Commit`: 인자로 전달한 트라이를 스토어에 저장합니다.
 
-트라이의 변경은 [`ITrie` 인터페이스](https://github.com/planetarium/libplanet/blob/5.5-maintenance/src/Libplanet.Store/Trie/ITrie.cs)의 메서드들을 이용해 할 수 있습니다. Libplanet은 이 `ITrie`를 감싸는 두 자료 구조인 `IWorldState`와 `IAccountState`를 제공합니다.
+트라이의 변경은 [`ITrie` 인터페이스](https://github.com/planetarium/libplanet/blob/5.5-maintenance/src/Libplanet.Store/Trie/ITrie.cs)의 메서드들을 이용해 할 수 있습니다. Libplanet은 이 `ITrie`를 감싸는 두 자료 구조인 `IWorldState`와 `IAccountState`를 제공합니다. 액션에서는 이 두 인터페이스 형태로 상태를 관리합니다.
+
+`IAction.Execute()` 의 인자인 `IActionContext`의 `IActionContext.PreviousState` 는 `IWorld`를 반환하고, `IWorld`는 `Address`를 키로, `IAccount`를 값으로 갖는 Dictionary의 자료 구조 형태를 가지고 있습니다. 그리고 `IAccount`에서 한 번 더 `Address`를 키로 참조하여 실제 상태를 조회하고, 값을 변경할 수 있습니다. 아래 코드는 실제 사용 예시입니다.
+
+[DumbAction.cs#L83-L124](https://github.com/planetarium/libplanet/blob/5.5-maintenance/test/Libplanet.Action.Tests/Common/DumbAction.cs#L83-L124)
+```csharp
+        public IWorld Execute(IActionContext context)
+        {
+            IWorld world = context.PreviousState;
+
+            if (Append is { } append)
+            {
+                IAccount account = world.GetAccount(ReservedAddresses.LegacyAccount);
+                string? items = (Text?)account.GetState(append.At);
+                items = items is null ? append.Item : $"{items},{append.Item}";
+                account = account.SetState(append.At, (Text)items!);
+                world = world.SetAccount(ReservedAddresses.LegacyAccount, account);
+            }
+
+            if (Transfer is { } transfer)
+            {
+                world = (transfer.From, transfer.To) switch
+                {
+                    (Address from, Address to) => world.TransferAsset(
+                        context,
+                        sender: from,
+                        recipient: to,
+                        value: FungibleAssetValue.FromRawValue(DumbCurrency, transfer.Amount)),
+                    (null, Address to) => world.MintAsset(
+                        context,
+                        recipient: to,
+                        value: FungibleAssetValue.FromRawValue(DumbCurrency, transfer.Amount)),
+                    (Address from, null) => world.BurnAsset(
+                        context,
+                        owner: from,
+                        value: FungibleAssetValue.FromRawValue(DumbCurrency, transfer.Amount)),
+                    _ => throw new ArgumentException(
+                        $"Both From and To cannot be null for {transfer}"),
+                };
+            }
+
+            if (Validators is { } validators)
+            {
+                world = world.SetValidatorSet(new ValidatorSet(validators.ToList()));
+            }
+
+            return world;
+        }
+```
 
 
 ### TrieStateStore
