@@ -133,6 +133,32 @@ Libplanet을 실행하여 블록을 생성하기 위해서는 크게 다음의 �
 
 `Swarm` 객체를 생성한 후 트랜잭션을 생성하고 노드간 동기화를 한 다음 블록에 포함시키는 법에 대해 설명합니다.
 
+[ActionMutation.cs#L78-L95](https://github.com/planetarium/NineChronicles.Headless/blob/70a94159f2cc7b7b2e19b1b8956e0d475dd09b36/NineChronicles.Headless/GraphTypes/ActionMutation.cs#L78-L95)
+```csharp
+                        var avatarName = context.GetArgument<string>("avatarName");
+                        var avatarIndex = context.GetArgument<int>("avatarIndex");
+                        var hairIndex = context.GetArgument<int>("hairIndex");
+                        var lensIndex = context.GetArgument<int>("lensIndex");
+                        var earIndex = context.GetArgument<int>("earIndex");
+                        var tailIndex = context.GetArgument<int>("tailIndex");
+                        var action = new CreateAvatar
+                        {
+                            index = avatarIndex,
+                            hair = hairIndex,
+                            lens = lensIndex,
+                            ear = earIndex,
+                            tail = tailIndex,
+                            name = avatarName,
+                        };
+
+                        var actions = new ActionBase[] { action };
+                        Transaction tx = blockChain.MakeTransaction(privateKey, actions);
+                        return tx.Id;
+```
+
+위 코드는 실제 `NineChronicles.Headless` 저장소에서 `CreateAvatar` 액션을 담은 트랜잭션을 만드는 예시입니다. `BlockChain.MakeTransaction` 함수에 서명자의 `PrivateKey` 와 포함할 액션들을 전달하여 손쉽게 생성할 수 있습니다. 해당 메서드를 사용해 생성한 트랜잭션은 자동으로 스테이징까지 진행됩니다.
+
+만약 해당 메서드를 통해 트랜잭션을 만들지 않고, raw value를 인코딩하여 만들거나 `Transaction.Create` 메서드를 통해 생성한 트랜잭션을 스테이징 하려면 아래의 코드처럼 할 수 있습니다.
 
 [BlockChainRepository.cs#L83](https://github.com/planetarium/NineChronicles.Headless/blob/70a94159f2cc7b7b2e19b1b8956e0d475dd09b36/NineChronicles.Headless/Repositories/BlockChain/BlockChainRepository.cs#L83)
 ```csharp
