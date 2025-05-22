@@ -6,7 +6,7 @@
 
 기본적으로 `Swarm` 을 실행했다면 `Swarm` 안에서 블록을 붙일 때 호출되고, 블록 객체를 인자로 넣어서 직접 호출할 수도 있습니다.
 
-위 코드를 보게 되면 크게 두 패스로 나뉘는 것을 볼 수 있는데 `AppendStateRootHashPreceded` 는 Sloth가 적용되기 전 레거시 블록들에 대해서만 호출되고, 새로 찍힌 블록들은 모두 `else` 블록을 타게 됩니다. `else` 블록에서는 아래의 `Append` 함수를 호출합니다.
+위 코드를 보게 되면 크게 두 패스로 나뉘는 것을 볼 수 있는데 `AppendStateRootHashPreceded` 는 [Sloth](Sloth)가 적용되기 전 레거시 블록들에 대해서만 호출되고, 새로 찍힌 블록들은 모두 `else` 블록을 타게 됩니다. `else` 블록에서는 아래의 `Append` 함수를 호출합니다.
 
 ```csharp
         internal void Append(
@@ -247,7 +247,7 @@
 
 `ValidateBlockStateRootHash` 함수를 통해 트랜잭션들을 모두 실행하고, 그 결과와 블록에 저장된 `StateRootHash` 를 비교해 상태를 검증합니다.
 
-[Sloth](`Sloth`) 가 적용된 이후로는 `Block.StateRootHash` 에 현재 블록의 실행 결과가 적힌 게 아닌 이전 블록의 실행 결과가 지연되어 담기게 됩니다. 그렇게 블록의 실행 속도를 최적화합니다.
+[Sloth](Sloth) 가 적용된 이후로는 `Block.StateRootHash` 에 현재 블록의 실행 결과가 적힌 게 아닌 이전 블록의 실행 결과가 지연되어 담기게 됩니다. 그렇게 블록의 실행 속도를 최적화합니다.
 
 현재 붙이는 중인 블록의 상태는 [`DetermineNextBlockStateRootHash`](https://github.com/planetarium/libplanet/blob/5.5-maintenance/src/Libplanet/Blockchain/BlockChain.cs#L929-L930) 를 통해 계산합니다. 내부적으로는 `ActionEvaluator.Evaluate()` 함수를 호출해 각 트랜잭션을 차례대로 실행합니다. 다만 이 과정은 후술할 Update Storage 단계 이후에 진행됩니다.
 
