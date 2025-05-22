@@ -1,1 +1,3 @@
-이 문서에서는 Libplanet의 `ActionEvaluator` 에 대해 기술합니다.
+이 문서에서는 액션이 어떤 과정을 통해 Evaluate 되는지에 대해 설명합니다.
+
+
