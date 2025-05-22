@@ -224,3 +224,24 @@
 
 `Swarm` 에서 블록을 싱크할 때는 `render` 및 `validate` 가 `true` 이므로 해당 상황을 가정하여 설명하겠습니다.
 
+
+예외 처리 로직을 제외하고 살펴보면 크게 다음 과정으로 이루어져있습니다.
+
+1. Block & Transaction Validation
+2. State Validation
+3. Update Storage
+
+
+### Block & Transaction Validation
+
+`ValidateBlock`, `ValidateBlockCommit`, `ValidateBlockNonces`, `IBlockPolicy.ValidateNextBlock`, `IBlockPolicy.ValidateNextBlockTx` 가 포함되어 있습니다.
+
+- [`ValidateBlock`](https://github.com/planetarium/libplanet/blob/5.5-maintenance/src/Libplanet/Blockchain/BlockChain.Validate.cs#L198): 블록의 헤더에 적혀있는 정보를 검증합니다. 블록의 `Index`, `Timestamp` 등을 확인합니다.
+- [`ValidateBlockCommit`](https://github.com/planetarium/libplanet/blob/5.5-maintenance/src/Libplanet/Blockchain/BlockChain.Validate.cs#L89): 블록의 `LastCommit` 을 검증합니다.
+- [`ValidateBlockNonces`](https://github.com/planetarium/libplanet/blob/5.5-maintenance/src/Libplanet/Blockchain/BlockChain.Validate.cs#L170): 블록 내 트랜잭션들의 논스를 검증합니다. 로컬 저장소에 저장된 논스의 값들을 가져와 비교합니다. 불일치가 발생할 시 `InvalidTxNonceException`이 발생합니다. Libplanet에서는 같은 서명자의 트랜잭션이 여러 개 존재할 수 있기 때문에, 트랜잭션을 논스값에 따라 정렬한 후 확인을 진행합니다.
+- [`IBlockPoilicy.ValidateNextBlock`](https://github.com/planetarium/libplanet/blob/5.5-maintenance/src/Libplanet/Blockchain/Policies/IBlockPolicy.cs#L74), [`IBlockPolicy.ValidateNextBlockTx`](https://github.com/planetarium/libplanet/blob/5.5-maintenance/src/Libplanet/Blockchain/Policies/IBlockPolicy.cs#L54): `IBlockPolicy` 에 작성하여 블록체인 생성자의 인자로 넣어준 정책에 따라서 블록과 트랜잭션의 정합성을 검사합니다.
+
+
+### State Validation
+
+`ValidateBlockStateRootHash` 함수를 통해 트랜잭션들을 모두 실행하고, 그 결과와 블록에 저장된 `StateRootHash` 를 비교해 상태를 검증합니다.
