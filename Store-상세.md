@@ -33,6 +33,8 @@ Libplanet은 `IStore` 의 구현체를 몇 가지 제공하지만, 그 중 권�
 
 ### 인터페이스
 
+`IStateStore` 인터페이스를 구현하는 구현체들은 반드시 다음의 함수들을 구현합니다. [코드](https://github.com/planetarium/libplanet/blob/5.5-maintenance/src/Libplanet.Store/IStateStore.cs)
+
 ### TrieStateStore
 
 Libplanet은 `IStateStore` 의 구현체로서 Merkle-Patricia trie (이하 MPT) 베이스의 `TrieStateStore` 를 제공하고 있습니다. 내부적으로는 역시 RocksDB 베이스의 `RocksDBKeyValueStore` 를 사용하며, 자세한 구현은 MPT의 이해가 필요합니다.
