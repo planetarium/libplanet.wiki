@@ -21,7 +21,29 @@
 - `GetBlock`: 블록해시에 대응하는 블록을 스토어에서 찾아 반환합니다.
 - `GetBlockIndex`: 블록해시에 대응하는 블록 인덱스를 스토어에서 찾아 반환합니다.
 - `GetBlockDigest`: 블록해시에 대응하는 [블록 다이제스트](https://github.com/planetarium/libplanet/blob/5.5-maintenance/src/Libplanet.Store/BlockDigest.cs)를 스토어에서 찾아 반환합니다. 블록 다이제스트는 블록에서 트랜잭션의 내용물을 제거한, 스토리지 저장을 위한 자료 구조입니다.
-- `PutBlock`: 블록을 스토어에 저장합니다. 내부적으로 블록의 트랜잭션들 역시 스토어에 저장합니다.
+- `PutBlock`: 블록을 스토어에 저장합니다. 내부적으로 블록의 트랜잭션들 역시 `PutTransaction` 메서드를 호출하여 스토어에 별도 Key로 저장합니다. 이미 해당 블록이 스토어에 저장되어 있다면 아무 일도 일어나지 않습니다.
+- `DeleteBlock`: 블록을 스토어에서 지웁니다. 단순히 스토어에서 지우는 작업만 진행하고 Nonce 등의 정보를 업데이트 하지 않습니다.
+- `ContainsBlock`: 스토어에 해당 블록이 저장되어있는지 여부를 반환합니다.
+- `PutTxExecution`: `TxExecution` 을 스토어에 저장합니다. 중복된 값을 경고 없이 덮어씌웁니다.
+- `GetTxExecution`: 특정 블록의 트랜잭션의 실행 결과를 반환합니다. 저장된 값이 없다면 `null` 값이 반환됩니다.
+- `PutTxIdBlockHashIndex`: `TxId`의 트랜잭션이 어떤 블록에 포함되어있는지 정보를 저장합니다.
+- `GetFirstTxIdBlockHashIndex`: `TxId`의 트랜잭션이 최초로 포함된 블록의 블록해시 값을 반환합니다.
+- `IterateTxIdBlockHashIndex`: `TxId`의 트랜잭션이 포함된 블록의 블록해시를 모두 반환합니다.
+- `DeleteTxIdBlockHashIndex`: `TxId`이 어떤 블록에 포함되어있는 여부를 기록하는 테이블에서 해당 블록해시를 제거합니다.
+- `ListTxNonces`: 체인 Id에서 사용하는 논스테이블을 반환합니다.
+- `GetTxNonce`: 체인 Id의 체인에서 특정 `Address`의 현재 논스를 반환합니다. 새 트랜잭션을 만들 때 해당 값을 그대로 사용합니다.
+- `IncreaseTxNonce`: 체인 Id에서 특정 `Address`의 논스를 주어진 만큼 증가시킵니다. 음수 값을 할당하면 감소시킵니다.
+- `ContainsTransaction`: `TxId`의 트랜잭션이 스토어에 포함되어있는지 여부를 반환합니다.
+- `CountBlocks`: 체인과 관계없이 스토어에 저장된 모든 블록의 갯수를 반환합니다.
+- `ForkTxNonces`: 논스 테이블을 포크합니다. 사용하지 않는 것을 권장합니다.
+- `PruneOutdatedChains`: 현재 Canonical 체인에서 참조하지 않는 체인들을 모두 제거합니다.
+- `GetChainBlockCommit`: 노드가 수집한 체인 Id의 가장 마지막 블록커밋을 반환합니다.
+- `PutChainBlockCommit`: 노드가 수집한 체인 Id의 블록 커밋을 저장합니다.
+- `GetBlockCommit`: 블록에 저장된 커밋을 스토어에서 가져와 반환합니다.
+- `PutBlockCommit`: 블록커밋을 스토어에 저장합니다.
+- `DeleteBlockCommit`: 블록커밋 정보를 스토어에서 제거합니다.
+- `GetBlockCommitHashes`: 스토어에 저장된 모든 블록커밋의 블록해시 값들을 가져옵니다.
+- `IteratePendingEvidenceIds`, `GetPendingEvidence`, `GetCommittedEvidence`, `PutPendingEvidence`, `PutCommittedEvidence`, `DeletePendingEvidence`, `DeleteCommittedEvidence`, `ContainsPendingEvidence`, `ContainsCommittedEvidence`: 위 메서드들은 합의 과정 도중 다른 밸리데이터가 위반한 행위들을 스토어에 관리합니다.
 
 
 ### RocksDBStore
