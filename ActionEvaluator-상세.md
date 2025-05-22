@@ -84,3 +84,8 @@
             }
         }
 ```
+
+몇 가지 측정을 위한 메서드나 검증을 제외하면 크게 다음의 구조로 동작합니다.
+
+직전 블록을 붙이고 난 뒤의 `IWorld`를 `IStateStore`에서 가져오기 > 액션에 `IWorld`를 담은 `IActionContext`구조체를 전달하여 `Execute` 실행 > 변환된 `IWorld`를 다음 액션에 전달 > ... > 모든 액션이 종료되면 최종적으로 변형된 `IWorld`를 `IStateStore`에 Commit
+
