@@ -16,3 +16,6 @@
   - `Gossip`은 `heartBeatInterval`마다 `haveDict`를 기준으로 메시지 id들을 `WantMessage`에 담아서 브로드캐스트합니다.
   - `Gossip`은 `HaveMessage`를 받으면 해당 메시지를 자신이 가지고 있지 않을 경우, `haveDict`에 어떤 peer가 어떤 id의 메시지를 가지고 있는지 기록합니다.
   - `Gossip`은 `WantMessage`를 받으면 id들에 대응하는 메시지들을 답장으로 직접 전달합니다.
+
+## `GossipConsensusMessageCommunicator`
+- `Gossip`이 `ConsensusReactor`에 대하여 agnostic하도록 하기 위해서 `Gossip`의 `DenySet`과 `Cache`및 `ConsensusReactor`을 중간에서 직접 규칙에 따라 핸들링할 수 있는 래퍼 클래스 입니다. 컨센서스의 보안 강화를 위한 몇 가지 로직이 포함되어 있습니다.
