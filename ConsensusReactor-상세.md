@@ -27,4 +27,4 @@
 ## `Context`
 - 아래의 [`Tendermint`스타일의 `PBFT`](https://arxiv.org/pdf/1807.04938) 알고리즘의 코어부가 구현된 클래스입니다.
   - <img width="437" alt="image" src="https://github.com/user-attachments/assets/2adae1a5-86c1-4ef1-bd6b-0992411ab100" />
-- 알고리즘을 옮겨온 것에 지나지 않기 때문에, 별도의 구체적인 설명은 생략합니다.
+- 가장 중요한 로직을 담고 있지만, 결국 알고리즘을 옮겨온 것에 지나지 않기 때문에, 별도의 구체적인 설명은 생략합니다.
