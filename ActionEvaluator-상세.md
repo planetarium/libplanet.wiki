@@ -1,3 +1,86 @@
 이 문서에서는 액션이 어떤 과정을 통해 Evaluate 되는지에 대해 설명합니다.
 
 `BlockChain` 에서 블록을 붙일 때, 블록 내의 트랜잭션을 붙여보고 실행합니다. 이는 [`IActionEvaluator.Evaluate()`](https://github.com/planetarium/libplanet/blob/5.5-maintenance/src/Libplanet/Blockchain/BlockChain.Evaluate.cs#L86) 함수를 호출하는 것으로부터 시작합니다.
+
+[](https://github.com/planetarium/libplanet/blob/5.5-maintenance/src/Libplanet.Action/ActionEvaluator.cs#L99-L177)
+```csharp
+        public IReadOnlyList<ICommittedActionEvaluation> Evaluate(
+            IPreEvaluationBlock block,
+            HashDigest<SHA256>? baseStateRootHash)
+        {
+            if (block.ProtocolVersion < BlockMetadata.PBFTProtocolVersion)
+            {
+                throw new BlockProtocolVersionNotSupportedException(
+                    $"The native implementation does not support an evaluation of a block " +
+                    $"#{block.Index} pre-evaluation hash {block.PreEvaluationHash} " +
+                    $"with protocol version less than {BlockMetadata.PBFTProtocolVersion}: " +
+                    $"{block.ProtocolVersion}",
+                    block.ProtocolVersion);
+            }
+
+            _logger.Information(
+                "Evaluating actions in the block #{BlockIndex} " +
+                "pre-evaluation hash {PreEvaluationHash}...",
+                block.Index,
+                ByteUtil.Hex(block.PreEvaluationHash.ByteArray)
+            );
+            Stopwatch stopwatch = new Stopwatch();
+            stopwatch.Start();
+            try
+            {
+                IWorld previousState = _stateStore.GetWorld(baseStateRootHash);
+                previousState = _stateStore.MigrateWorld(previousState, block.ProtocolVersion);
+
+                var evaluations = ImmutableList<ActionEvaluation>.Empty;
+                if (_policyActionsRegistry.BeginBlockActions.Length > 0)
+                {
+                    evaluations = evaluations.AddRange(EvaluatePolicyBeginBlockActions(
+                        block, previousState
+                    ));
+                    previousState = evaluations.Last().OutputState;
+                }
+
+                evaluations = evaluations.AddRange(
+                    EvaluateBlock(block, previousState).ToImmutableList()
+                );
+
+                if (_policyActionsRegistry.EndBlockActions.Length > 0)
+                {
+                    previousState = evaluations.Count > 0
+                        ? evaluations.Last().OutputState
+                        : previousState;
+                    evaluations = evaluations.AddRange(EvaluatePolicyEndBlockActions(
+                        block, previousState
+                    ));
+                }
+
+                var committed = ToCommittedEvaluation(block, evaluations, baseStateRootHash);
+                return committed;
+            }
+            catch (Exception e)
+            {
+                const string errorMessage =
+                    "Failed to evaluate block #{BlockIndex} pre-evaluation hash " +
+                    "pre-evaluation has {PreEvaluationHash}";
+                _logger.Error(
+                    e,
+                    errorMessage,
+                    block.Index,
+                    ByteUtil.Hex(block.PreEvaluationHash.ByteArray));
+                throw;
+            }
+            finally
+            {
+                _logger
+                    .ForContext("Tag", "Metric")
+                    .ForContext("Subtag", "BlockEvaluationDuration")
+                    .Information(
+                        "Actions in {TxCount} transactions for block #{BlockIndex} " +
+                        "pre-evaluation hash {PreEvaluationHash} evaluated in {DurationMs} ms",
+                        block.Transactions.Count,
+                        block.Index,
+                        ByteUtil.Hex(block.PreEvaluationHash.ByteArray),
+                        stopwatch.ElapsedMilliseconds);
+            }
+        }
+```
