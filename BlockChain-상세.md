@@ -230,6 +230,7 @@
 1. Block & Transaction Validation
 2. State Validation
 3. Update Storage
+4. Invoke Events
 
 
 ### Block & Transaction Validation
@@ -245,3 +246,30 @@
 ### State Validation
 
 `ValidateBlockStateRootHash` 함수를 통해 트랜잭션들을 모두 실행하고, 그 결과와 블록에 저장된 `StateRootHash` 를 비교해 상태를 검증합니다.
+
+[Sloth](`Sloth`) 가 적용된 이후로는 `Block.StateRootHash` 에 현재 블록의 실행 결과가 적힌 게 아닌 이전 블록의 실행 결과가 지연되어 담기게 됩니다. 그렇게 블록의 실행 속도를 최적화합니다.
+
+현재 붙이는 중인 블록의 상태는 [`DetermineNextBlockStateRootHash`](https://github.com/planetarium/libplanet/blob/5.5-maintenance/src/Libplanet/Blockchain/BlockChain.cs#L929-L930) 를 통해 계산합니다. 내부적으로는 `ActionEvaluator.Evaluate()` 함수를 호출해 각 트랜잭션을 차례대로 실행합니다. 다만 이 과정은 후술할 Update Storage 단계 이후에 진행됩니다.
+
+`ActionEvaluator` 내부에서 수행되는 로직에 대한 자세한 설명은 [ActionEvaluator 상세](ActionEvaluator-상세) 문서를 확인해주세요.
+
+
+### Update Storage
+
+상태를 검증한 이후 (Sloth 적용 이후에는 이전 블록의 상태를 `StateRootHash` 와 비교한 이후) 다음의 정보들을 스토어에 업데이트합니다.
+
+- `_blocks[block.Hash] = block;`: 블록의 실제 데이터를 스토어에 업데이트합니다.
+- `IStore.IncreaseTxNonce`: 어드레스별 논스를 스토어에 업데이트합니다.
+- `IStore.PutTxIdBlockHashIndex`: 블록에 포함된 트랜잭션의 `TxId` 에 `BlockHash` 정보를 매칭하여 스토어에 업데이트합니다.
+- `IStore.PutCommittedEvidence`: 블록에 포함된 `Evidence` 정보를 스토어에 업데이트합니다.
+- `IStore.AppendIndex`: 체인에 블록의 인덱스를 포함하여 스토어를 업데이트합니다.
+
+각 스텝에서 `IStore` 에 어떻게 작성되는지는 [`Store` 상세](Store-상세) 문서에서 보다 자세히 설명합니다.
+
+
+### Invoke Events
+
+블록과 관련 정보들을 스토어에 업데이트 하고 난 뒤 블록체인의 `TipChanged` 이벤트와 블록 및 액션 렌더러를 통해 이벤트를 전달합니다. 그리고 추후 모니터링을 위해 필요한 `TxExecution` 데이터를 업데이트합니다.
+
+
+위 과정들을 모두 마치면 블록이 성공적으로 붙습니다. `Swarm` 에서는 `TipChanged` 이벤트를 구독하여 블록을 전파하기도 합니다. 관련된 자세한 정보는 [`Swarm` 상세](Swarm-상세) 문서를 참고해주세요.
