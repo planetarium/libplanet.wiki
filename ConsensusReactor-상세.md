@@ -19,3 +19,12 @@
 
 ## `GossipConsensusMessageCommunicator`
 - `Gossip`이 `ConsensusReactor`에 대하여 agnostic하도록 하기 위해서 `Gossip`의 `DenySet`과 `Cache`및 `ConsensusReactor`을 중간에서 직접 규칙에 따라 핸들링할 수 있는 래퍼 클래스 입니다. 컨센서스의 보안 강화를 위한 몇 가지 로직이 포함되어 있습니다.
+
+## `ConsensusContext`
+- 과거 다양한 `height`의 `Context`들을 동시에 관리하는 형태로 구현되었을 때의 잔재입니다.
+- 지금은 단 하나의 `Context`만이 존재하기 때문에, `Context`로 로직을 병합할 수 있습니다.
+
+## `Context`
+- 아래의 [`Tendermint`스타일의 `PBFT`](https://arxiv.org/pdf/1807.04938) 알고리즘의 코어부가 구현된 클래스입니다.
+  - <img width="437" alt="image" src="https://github.com/user-attachments/assets/2adae1a5-86c1-4ef1-bd6b-0992411ab100" />
+- 알고리즘을 옮겨온 것에 지나지 않기 때문에, 별도의 구체적인 설명은 생략합니다.
