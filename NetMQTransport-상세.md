@@ -50,6 +50,8 @@ NetMQTransport는 NetMQ의 [Router-Dealer](https://netmq.readthedocs.io/en/lates
 
 `NetMQTransport` 객체를 생성할 때 `RouterSocket` 소켓을 하나 생성합니다. 이 소켓의 주소는 `NetMQTransport` 객체 생성자에 전달한 `HostOption` 정보 (IP Address 및 Port) 에 따라 생성됩니다. 다른 소켓에서 보낸 메세지는 이 `RouterSocket` 을 통해 받을 수 있으며, 메세지를 받을 때는 [`ReceiveMessage`](https://github.com/planetarium/libplanet/blob/5.5-maintenance/src/Libplanet.Net/Transports/NetMQTransport.cs#L602) 함수를 통해 받게 됩니다. 해당 함수 내부적으로는 메세지를 디코딩해 `Message` 객체로 변환하여 외부에서 등록한 `ProcessMessageHandler` 를 인보크합니다.
 
+외부에서도 이 이벤트 핸들러에 메서드를 등록한다면 받는 메세지를 구독할 수 있습니다.
+
 [Swarm.cs#L103](https://github.com/planetarium/libplanet/blob/5.5-maintenance/src/Libplanet.Net/Swarm.cs#L103)
 ```csharp
             Transport.ProcessMessageHandler.Register(ProcessMessageHandlerAsync);
