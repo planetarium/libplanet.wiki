@@ -59,9 +59,15 @@ Libplanet은 `IStore` 의 구현체를 몇 가지 제공하지만, 그 중 권�
 
 `IStateStore` 인터페이스를 구현하는 구현체들은 반드시 다음의 함수들을 구현합니다. [코드](https://github.com/planetarium/libplanet/blob/5.5-maintenance/src/Libplanet.Store/IStateStore.cs)
 
+- `GetStateRoot`: 인자로 전달한 `StateRootHash` 에 대응하는 트라이를 반환합니다.
+- `Commit`: 인자로 전달한 트라이를 스토어에 저장합니다.
+
+트라이의 변경은 [`ITrie` 인터페이스](https://github.com/planetarium/libplanet/blob/5.5-maintenance/src/Libplanet.Store/Trie/ITrie.cs)의 메서드들을 이용해 할 수 있습니다. Libplanet은 이 `ITrie`를 감싸는 두 자료 구조인 `IWorldState`와 `IAccountState`를 제공합니다.
+
+
 ### TrieStateStore
 
 Libplanet은 `IStateStore` 의 구현체로서 Merkle-Patricia trie (이하 MPT) 베이스의 `TrieStateStore` 를 제공하고 있습니다. 내부적으로는 역시 RocksDB 베이스의 `RocksDBKeyValueStore` 를 사용하며, 자세한 구현은 MPT의 이해가 필요합니다.
 
-MPT는 이더리움에서 상태를 저장하기 위한 자료 구조로서 일부만 변화했을 때 전체가 크게 바뀌지 않는 특징을 가지고 있고, 변화를 추적하기 용이합니다. 보다 자세한 설명은 [이더리움 공식 문서](https://ethereum.org/en/developers/docs/data-structures-and-encoding/patricia-merkle-trie/) 를 참고해주세요.
+MPT는 이더리움에서 상태를 저장하기 위한 자료 구조로서 일부만 변화했을 때 전체가 크게 바뀌지 않는 특징을 가지고 있고, 변화를 추적하기 용이합니다. 보다 자세한 설명은 [이더리움 공식 문서](https://ethereum.org/en/developers/docs/data-structures-and-encoding/patricia-merkle-trie/) 와 [구현체](https://github.com/planetarium/libplanet/blob/5.5-maintenance/src/Libplanet.Store/Trie/MerkleTrie.cs)를 참고해주세요.
 
