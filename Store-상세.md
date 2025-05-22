@@ -35,7 +35,7 @@ Libplanet은 `IStore` 의 구현체를 몇 가지 제공하지만, 그 중 권�
 
 ### TrieStateStore
 
-Libplanet은 `IStateStore` 의 구현체로서 Merkle-Patricia trie (이하 MPT) 베이스의 `TrieStateStore` 를 제공하고 있습니다. 내부적으로는 `RocksDBKeyValueStore` 를 사용하며, 자세한 구현은 MPT의 이해가 필요합니다.
+Libplanet은 `IStateStore` 의 구현체로서 Merkle-Patricia trie (이하 MPT) 베이스의 `TrieStateStore` 를 제공하고 있습니다. 내부적으로는 역시 RocksDB 베이스의 `RocksDBKeyValueStore` 를 사용하며, 자세한 구현은 MPT의 이해가 필요합니다.
 
 MPT는 이더리움에서 상태를 저장하기 위한 자료 구조로서 일부만 변화했을 때 전체가 크게 바뀌지 않는 특징을 가지고 있고, 변화를 추적하기 용이합니다. 보다 자세한 설명은 [이더리움 공식 문서](https://ethereum.org/en/developers/docs/data-structures-and-encoding/patricia-merkle-trie/) 를 참고해주세요.
 
