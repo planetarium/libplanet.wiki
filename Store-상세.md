@@ -112,6 +112,8 @@ Libplanet은 `IStore` 의 구현체를 몇 가지 제공하지만, 그 중 권�
         }
 ```
 
+ActionEvaluator에서는 액션을 실행할 때 내부적으로 `IAction.Execute`를 실행하여 상태를 변경하고, 반환된 `IWorld` 객체를 `ITrie` 형태로 다시 변환하여 반환합니다. 그렇게 변경된 `ITrie`의 루트 해시와 해당 트리를 스토어에 `Commit` 하여 상태를 저장합니다.
+
 
 ### TrieStateStore
 
