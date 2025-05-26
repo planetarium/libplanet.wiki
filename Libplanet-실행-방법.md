@@ -69,7 +69,7 @@ Libplanet을 실행하여 블록을 생성하기 위해서는 크게 다음의 �
                 _chain.Append(block, commit);
 ```
 
-그러나 위 코드는 Libplanet의 블록 생성 방식인 PoS 상황에서는 동작하지 않습니다. 합의를 통해 블록을 생성하는 것이 필요하고 이 작업은 `Swarm` 을 통해 이루어집니다.
+그러나 위 코드는 Libplanet의 블록 생성 방식인 PoS 상황에서는 동작하지 않습니다. 합의를 통해 블록을 생성하는 것이 필요하고 이 작업은 `Swarm`의 `ConsensusReactor`를 통해 이루어집니다. 해당 과정에 대한 상세 설명은 [`ConsensusReactor` 문서](ConsensusReactor-상세)에서 확인할 수 있습니다.
 
 
 ## `Swarm` 클래스
