@@ -32,7 +32,7 @@
   - <img width="437" alt="image" src="https://github.com/user-attachments/assets/2adae1a5-86c1-4ef1-bd6b-0992411ab100" />
 
 - 매 Round의 시작은 [여기](https://github.com/planetarium/libplanet/blob/5.5-maintenance/src/Libplanet.Net/Consensus/Context.Mutate.cs#L20)서 이뤄집니다.
-- 블록은 다음 코드에서 Propose됩니다.
+- 블록은 다음 코드에서 만들어집니다.
 
 [Context.cs#L441-L460](https://github.com/planetarium/libplanet/blob/5.5-maintenance/src/Libplanet.Net/Consensus/Context.cs#L441-L460)
 ```csharp
