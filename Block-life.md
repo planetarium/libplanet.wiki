@@ -10,7 +10,7 @@
 ### 블록의 생성
 - 합의의 높이와 라운드가 정해지면, 밸리데이터들 중 하나가 프로포저로 선정됩니다([현재는 라운드로빈 방식입니다](https://github.com/planetarium/libplanet/blob/a1740886bc7424f7cb23088e6a65feb7968df6ba/src/Libplanet.Types/Consensus/ValidatorSet.cs#L238-L256)).
 - 프로포저는 선정되면, 자기가 가지고 있는 트랜잭션 및 블록 생성을 위한 정보들을 토대로 블록을 생성합니다.([ConsensusReactor 설명 페이지](https://github.com/planetarium/libplanet/wiki/ConsensusReactor-%EC%83%81%EC%84%B8)의 마지막 단에 설명이 있습니다)
-- 프로포저는 생성한 블록을 밸리데이터들 사이에 브로드캐스트 합니다. (https://github.com/planetarium/libplanet/blob/5.5-maintenance/src/Libplanet.Net/Consensus/Context.Mutate.cs#L34-L50)
+- 프로포저는 생성한 블록을 밸리데이터들 사이에 브로드캐스트 합니다. [링크](https://github.com/planetarium/libplanet/blob/2f8dac93d6ff24f8d9e6d2343460ac95f9a1b8e4/src/Libplanet.Net/Consensus/Context.Mutate.cs#L34-L50)
 
 ### 블록의 합의
 - [링크](https://github.com/planetarium/libplanet/wiki/ConsensusReactor-%EC%83%81%EC%84%B8)의 알고리즘을 따라 블록이 합의됩니다.
