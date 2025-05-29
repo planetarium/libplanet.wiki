@@ -1,9 +1,20 @@
 이 페이지에서는 블록이 만들어지는 과정과, 전파되는 과정에 대하여 설명합니다.
 
 ## 트랜잭션의 수집
+- 각 블록체인 노드들은 [StageTransaction](https://github.com/planetarium/libplanet/blob/main/src/Libplanet/Blockchain/BlockChain.cs#L562-L587)을 통하여 트랜잭션을 멤풀에 스테이징합니다.
+- 각 블록체인 노드들은 멤풀에 스테이징된 트랜잭션들의 아이디를 [Swarm](https://github.com/planetarium/libplanet/wiki/Swarm-%EC%83%81%EC%84%B8)의 [BroadcastTxAsync](https://github.com/planetarium/libplanet/wiki/Swarm-%EC%83%81%EC%84%B8)을 통하여 전파합니다. 이하 해당 링크의 방식으로 피어들은 필요한 트랜잭션을 요청하고, 가져갑니다.
+- 이를 통하여 각 노드들에 개별 수집된 트랜잭션들이 동기화됩니다.
 
-## 블록의 생성
+## 블록의 생성 및 합의
 
-## 블록의 합의
+### 블록의 생성
+- 합의의 높이와 라운드가 정해지면, 밸리데이터들 중 하나가 프로포저로 선정됩니다([현재는 라운드로빈 방식입니다](https://github.com/planetarium/libplanet/blob/a1740886bc7424f7cb23088e6a65feb7968df6ba/src/Libplanet.Types/Consensus/ValidatorSet.cs#L238-L256)).
+- 프로포저는 선정되면, 자기가 가지고 있는 트랜잭션 및 블록 생성을 위한 정보들을 토대로 블록을 생성합니다.([ConsensusReactor 설명 페이지](https://github.com/planetarium/libplanet/wiki/ConsensusReactor-%EC%83%81%EC%84%B8)의 마지막 단에 설명이 있습니다)
+- 프로포저는 생성한 블록을 밸리데이터들 사이에 브로드캐스트 합니다. (https://github.com/planetarium/libplanet/blob/5.5-maintenance/src/Libplanet.Net/Consensus/Context.Mutate.cs#L34-L50)
+
+### 블록의 합의
+- [링크](https://github.com/planetarium/libplanet/wiki/ConsensusReactor-%EC%83%81%EC%84%B8)의 알고리즘을 따라 블록이 합의됩니다.
+- 합의가 완료되어, EndCommit단계에 이르면, 밸리데이터는 블록을 [Append 합니다](https://github.com/planetarium/libplanet/blob/5.5-maintenance/src/Libplanet.Net/Consensus/Context.Mutate.cs#L466).
+- Append된 블록은 합의가 완료된 블록이기 때문에, 확정된 블록으로 일반 노드로 전파가 가능해진 상태입니다.
 
 ## 블록의 전파
