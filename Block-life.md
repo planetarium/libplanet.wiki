@@ -20,6 +20,6 @@
 ## 블록의 전파
 - 이제 밸리데이터들은 위에서 합의된, 일반 노드들이 가지고 있지 않은 최신 블록을 가지고 있습니다.
 - 밸리데이터들은 팁이 막 변화했기 때문에, [TipChanged 이벤트 핸들러](https://github.com/planetarium/libplanet/blob/main/src/Libplanet.Net/Swarm.cs#L342)를 통하여 [블록 헤더를 브로드캐스트](https://github.com/planetarium/libplanet/blob/main/src/Libplanet.Net/Swarm.BlockSync.cs#L205-L211)합니다. 이후에도 새로 만들어진 블록은 [BroadcastBlockAsync](https://github.com/planetarium/libplanet/blob/5.5-maintenance/src/Libplanet.Net/Consensus/Context.Mutate.cs#L466)를 통하여 지속적으로 헤더가 전파됩니다.
-- 각 블록체인 노드들은 최신 블록 헤더를 받고, 자기가 없는 블록일 경우 [FillBlockAsync](새로 만들어진 블록은 [BroadcastBlockAsync](https://github.com/planetarium/libplanet/blob/5.5-maintenance/src/Libplanet.Net/Consensus/Context.Mutate.cs#L466)를 통하여 헤더가 전파됩니다. 이 때, )를 통하여 블록을 받아옵니다.
+- 각 블록체인 노드들은 최신 블록 헤더를 받고, 자기가 없는 블록일 경우 [FillBlockAsync](https://github.com/planetarium/libplanet/wiki/Swarm-%EC%83%81%EC%84%B8#fillblocksasync)를 통하여 헤더가 전파됩니다. 이 때, )를 통하여 블록을 받아옵니다.
 - 각 블록체인 노드들은 [ConsumeBlockCandidates](https://github.com/planetarium/libplanet/wiki/Swarm-%EC%83%81%EC%84%B8#consumeblockcandidates)를 통하여 받아온 블록을 붙입니다.
 - 위 과정을 통하여 새롭게 생성된 블록이 체인의 각 노드들에 싱크되었습니다.
